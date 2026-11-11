@@ -40,6 +40,8 @@ IrisRenderFix swaps that render type for cutout the one most mobs use. This rend
 
 Use JDK 25
 
+And send this command below in PowerShell:
+
 ```bash
 ./gradlew build
 ```
