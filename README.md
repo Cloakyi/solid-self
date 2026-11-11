@@ -46,7 +46,7 @@ And send this command below in PowerShell:
 ./gradlew build
 ```
 
-The jar will be in `*/build/libs/*.jar` (no sources!)
+The jar will be (if build is successed) in `*/build/libs/*.jar` (no sources!)
 
 <br>
 
