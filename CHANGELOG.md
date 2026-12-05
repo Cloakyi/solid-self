@@ -3,6 +3,11 @@
 All notable changes to Solid Self are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- Unified copyright notices (Cloaki, cloaki.de), added `NOTICE.md` and `FORKING.md`, and added license headers to the source files
+
 ## [1.2.1] - 2026-11-15
 
 ### Added

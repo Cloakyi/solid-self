@@ -43,6 +43,7 @@ java {
 
 jar {
 	from("LICENSE")
+	from("NOTICE.md")
 }
 
 publishing {
