@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Cloaki (https://cloaki.de). See LICENSE and NOTICE.md.
+
 plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 	id 'maven-publish'
@@ -41,7 +44,13 @@ java {
 	targetCompatibility = JavaVersion.VERSION_25
 }
 
+// LICENSE and NOTICE.md travel with every jar, the sources jar included.
 jar {
+	from("LICENSE")
+	from("NOTICE.md")
+}
+
+sourcesJar {
 	from("LICENSE")
 	from("NOTICE.md")
 }
@@ -51,6 +60,30 @@ publishing {
 		create("mavenJava", MavenPublication) {
 			artifactId = 'solid-self'
 			from components.java
+
+			pom {
+				name = 'Solid Self'
+				description = 'Renders players as opaque so Iris shader effects include them.'
+				url = 'https://github.com/Cloakyi/solid-self'
+				inceptionYear = '2026'
+				licenses {
+					license {
+						name = 'MIT License'
+						url = 'https://opensource.org/licenses/MIT'
+						distribution = 'repo'
+					}
+				}
+				developers {
+					developer {
+						name = 'Cloaki'
+						url = 'https://cloaki.de'
+					}
+				}
+				scm {
+					url = 'https://github.com/Cloakyi/solid-self'
+					connection = 'scm:git:https://github.com/Cloakyi/solid-self.git'
+				}
+			}
 		}
 	}
 

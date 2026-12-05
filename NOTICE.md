@@ -17,6 +17,17 @@ This notice applies to **every version** of Solid Self: all releases, tags and c
 
 If you take any version of the code from today on, old or new, you must keep this notice and the [LICENSE](LICENSE) with it, as described in [FORKING.md](FORKING.md). Versions that someone already received earlier stay under the MIT License they came with. Nothing is taken back, but the same MIT conditions on notices have always applied to them.
 
+## What belongs to this notice
+
+The notices inside the files are part of this notice, not decoration. They must be kept just like `LICENSE` and this file:
+
+- the `SPDX-License-Identifier` and `Copyright` header at the top of every source file (`.java`) and build file (`build.gradle`, `settings.gradle`, `gradle.properties`)
+- the license, developer and project data in the `pom` block of `build.gradle`
+- the `authors`, `contact` and `license` fields in `fabric.mod.json`
+- the copyright line in the README
+
+Removing, shortening or changing any of them in a copy breaks the conditions of the MIT License.
+
 ## Third-party material
 
 - Solid Self contains no code from Minecraft, Iris, Fabric or any other mod. It only changes the behaviour of Minecraft at runtime through a mixin.
