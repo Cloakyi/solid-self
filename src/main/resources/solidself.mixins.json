@@ -2,7 +2,7 @@
   "required": true,
   "minVersion": "0.8",
   "package": "dev.cloakiy.solidself.mixin",
-  "compatibilityLevel": "JAVA_21",
-  "client": ["LivingEntityRendererMixin", "PlayerSkinRenderInfoMixin"],
+  "compatibilityLevel": "JAVA_25",
+  "client": ["LivingEntityRendererMixin", "PlayerSkinRenderInfoMixin", "SkinTextureDownloaderMixin"],
   "injectors": { "defaultRequire": 1 }
 }

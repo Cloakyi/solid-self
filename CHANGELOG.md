@@ -3,7 +3,13 @@
 All notable changes to Solid Self are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.3.0] - Unreleased
+
+### Added
+- Support for Minecraft 26.4. This version needs 26.4, Solid Self 1.2.1 stays available for 26.2 and 26.3
+- Semi-transparent skin pixels are kept: skins that have them are split into a solid mask, drawn with the other solid entities, and a glass mask, drawn afterwards. Solid pixels stay solid and nothing shines through them
+- Settings screen in Mod Menu: turn Solid Self and semi-transparent skin pixels on or off, and bind the toggle key
+- Automated client test that renders a player with a semi-transparent skin
 
 ### Changed
 - New license: the Solid Self License 1.0 replaces the MIT License for this and all later versions. It keeps the MIT permissions and adds three conditions: keep the notices, link the original repository visibly, and send an email to info@cloaki.de before commercial use. Versions up to 1.2.1 stay under the MIT License.
