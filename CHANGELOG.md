@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [Unreleased]
 
 ### Changed
+- New license: the Solid Self License 1.0 replaces the MIT License for this and all later versions. It keeps the MIT permissions and adds three conditions: keep the notices, link the original repository visibly, and send an email to info@cloaki.de before commercial use. Versions up to 1.2.1 stay under the MIT License.
 - Unified copyright notices (Cloaki, cloaki.de), added `NOTICE.md` and `FORKING.md`, and added license headers to the source files
 
 ## [1.2.1] - 2026-11-15

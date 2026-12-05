@@ -1,4 +1,5 @@
-MIT License
+Solid Self License
+Version 1.0, 5 December 2026
 
 Copyright (c) 2026 Cloaki (https://cloaki.de)
 
@@ -9,8 +10,35 @@ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. Notices. The above copyright notice, this permission notice and the
+   NOTICE.md file shall be included in all copies or substantial portions of
+   the Software. The copyright and license notices inside the files of the
+   Software shall not be removed or altered. This covers the headers of
+   source and build files, the license and developer data in build.gradle and
+   the authors, contact and license fields in fabric.mod.json. You may add
+   your own notices for your own changes.
+
+2. Link to the original. Anyone who publishes or distributes the Software or
+   a work that contains substantial portions of it, as source code or in
+   compiled form, shall show a clearly visible link to the original
+   repository, https://github.com/Cloakyi/solid-self, everywhere it is
+   offered, such as the README, the project page, the mod page and the
+   download page.
+
+3. Commercial use. Before the Software or a work that contains substantial
+   portions of it is used commercially for the first time, the person or
+   organisation using it shall send an email to info@cloaki.de stating:
+   a) how and where the Software is used commercially;
+   b) every platform on which the Software or that work has been uploaded or
+      published, whether or not it is used commercially on that platform;
+   c) an email address at which the person or organisation can be reached.
+   "Commercial use" means any use that directly or indirectly earns money or
+   another commercial advantage. This includes selling the Software or access
+   to it, paid downloads, subscriptions, early access, paywalls, advertising,
+   creator reward or monetisation programmes, paid modpacks and use within a
+   business. Use that earns nothing is not commercial use.
+
+The permission granted above applies only as long as these conditions are met.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

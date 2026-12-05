@@ -10,7 +10,7 @@
     "sources": "https://github.com/Cloakyi/solid-self",
     "issues": "https://github.com/Cloakyi/solid-self/issues"
   },
-  "license": "MIT",
+  "license": "LicenseRef-Solid-Self",
   "icon": "assets/solidself/icon.png",
   "environment": "client",
   "entrypoints": { "client": ["dev.cloakiy.solidself.SolidSelf"] },

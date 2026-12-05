@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-Solid-Self
 // Copyright (c) 2026 Cloaki (https://cloaki.de). See LICENSE and NOTICE.md.
 
 plugins {
@@ -68,8 +68,8 @@ publishing {
 				inceptionYear = '2026'
 				licenses {
 					license {
-						name = 'MIT License'
-						url = 'https://opensource.org/licenses/MIT'
+						name = 'Solid Self License 1.0'
+						url = 'https://github.com/Cloakyi/solid-self/blob/main/LICENSE'
 						distribution = 'repo'
 					}
 				}

@@ -9,7 +9,7 @@
 [![Build](https://img.shields.io/github/actions/workflow/status/Cloakyi/solid-self/build.yml?branch=main&style=flat-square&label=Build)](https://github.com/Cloakyi/solid-self/actions/workflows/build.yml)
 ![Minecraft](https://img.shields.io/badge/Minecraft-26.2%20%7C%2026.3-555?style=flat-square)
 ![Fabric](https://img.shields.io/badge/Loader-Fabric-dbd0b4?style=flat-square)
-[![License](https://img.shields.io/badge/License-MIT-555?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/License-Solid%20Self%20License-555?style=flat-square)](LICENSE)
 
 <img src="https://cdn.modrinth.com/data/cached_images/82379814b704589b09448fb9cecb33354e686f40.png" width="820" alt="Before and after: without Solid Self the player is see-through and has no outlines, with Solid Self it is solid and outlined">
 
@@ -90,7 +90,7 @@ Bug reports, compatibility reports and pull requests are welcome. Please read th
 
 [cloaki.de](https://cloaki.de) · [Modrinth](https://modrinth.com/user/Cloaki) · [Discord](https://discord.gg/suwEMTC9b7) · [support@cloaki.de](mailto:support@cloaki.de)
 
-[MIT License](LICENSE) · [Notice](NOTICE.md) · [Forks & reuse](FORKING.md) · [Impressum](https://cloaki.de/impressum/) · [Datenschutz](https://cloaki.de/datenschutz/) · [Haftungsausschluss](https://cloaki.de/haftung/)
+[License](LICENSE) · [Notice](NOTICE.md) · [Forks & reuse](FORKING.md) · [Impressum](https://cloaki.de/impressum/) · [Datenschutz](https://cloaki.de/datenschutz/) · [Haftungsausschluss](https://cloaki.de/haftung/)
 
 © 2026 Cloaki. Solid Self is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.
 

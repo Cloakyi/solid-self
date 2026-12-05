@@ -26,6 +26,6 @@ Problems with another mod go into a [compatibility report](https://github.com/Cl
 
 ## License
 
-By contributing you agree that your contribution is licensed under the [MIT License](LICENSE) and that it may carry the copyright notice described in [NOTICE.md](NOTICE.md). New Java files start with the two-line SPDX header used in the existing files.
+By contributing you agree that your contribution is licensed under the [Solid Self License](LICENSE) and that it may carry the copyright notice described in [NOTICE.md](NOTICE.md). New Java files start with the two-line SPDX header used in the existing files.
 
 Want to publish your own version instead? Read [FORKING.md](FORKING.md).

@@ -3,7 +3,7 @@
 **Solid Self**
 Copyright (c) 2026 Cloaki, <https://cloaki.de>
 
-Solid Self is released under the [MIT License](LICENSE).
+Solid Self is released under the [Solid Self License 1.0](LICENSE).
 
 ## Who holds the copyright
 
@@ -11,22 +11,22 @@ The copyright holder of all Solid Self code, text and assets is **Cloaki** (webs
 
 Older files, releases and commits name the holder as "Cloakiy" or "Cloakyi", and the Java package is `dev.cloakiy.solidself`. These are all the same person and the same copyright. The package name stays as it is so existing installs keep working.
 
-## Which versions this covers
+## Which license applies to which version
 
-This notice applies to **every version** of Solid Self: all releases, tags and commits, including those made before this notice existed.
+| Versions | License |
+|---|---|
+| Up to and including 1.2.1, and every commit before the license change | MIT License, as shipped in the `LICENSE` file of that version |
+| Every later version and commit | [Solid Self License 1.0](LICENSE) |
 
-If you take any version of the code from today on, old or new, you must keep this notice and the [LICENSE](LICENSE) with it, as described in [FORKING.md](FORKING.md). Versions that someone already received earlier stay under the MIT License they came with. Nothing is taken back, but the same MIT conditions on notices have always applied to them.
+A license that was granted for a version cannot be taken back, so the old versions stay under the MIT License. Cloaki asks everyone who uses code from an old version from today on to follow the new rules anyway: keep the notices, link the repository and send an email before commercial use. See [FORKING.md](FORKING.md).
 
 ## What belongs to this notice
 
-The notices inside the files are part of this notice, not decoration. They must be kept just like `LICENSE` and this file:
+The notices inside the files are part of the license notice, not decoration. Under condition 1 of the license they must be kept unchanged in every copy, just like `LICENSE` and this file:
 
 - the `SPDX-License-Identifier` and `Copyright` header at the top of every source file (`.java`) and build file (`build.gradle`, `settings.gradle`, `gradle.properties`)
 - the license, developer and project data in the `pom` block of `build.gradle`
 - the `authors`, `contact` and `license` fields in `fabric.mod.json`
-- the copyright line in the README
-
-Removing, shortening or changing any of them in a copy breaks the conditions of the MIT License.
 
 ## Third-party material
 
@@ -34,10 +34,8 @@ Removing, shortening or changing any of them in a copy breaks the conditions of 
 - Minecraft is a trademark of Mojang AB / Microsoft. Solid Self is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.
 - Iris, Fabric and all other projects mentioned belong to their respective authors.
 
-## Name and icon
-
-The MIT License covers the code. The name "Solid Self", the mod icon and the project's pages on Modrinth and GitHub identify the original project and are **not** licensed for use by forks. See [FORKING.md](FORKING.md).
-
 ## Contact
 
-[cloaki.de](https://cloaki.de) · [support@cloaki.de](mailto:support@cloaki.de)
+- Commercial use: [info@cloaki.de](mailto:info@cloaki.de)
+- Support: [support@cloaki.de](mailto:support@cloaki.de)
+- Website: [cloaki.de](https://cloaki.de)

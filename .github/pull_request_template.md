@@ -25,4 +25,4 @@ Closes #
 
 - [ ] The change is focused and keeps Solid Self small
 - [ ] I added an entry to `CHANGELOG.md`
-- [ ] My contribution can be released under the MIT License
+- [ ] My contribution can be released under the Solid Self License (see LICENSE)
