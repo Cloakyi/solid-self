@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-Solid-Self
+// SPDX-License-Identifier: LicenseRef-Cloaki
 // Copyright (c) 2026 Cloaki (https://cloaki.de). See LICENSE and NOTICE.md.
 
 plugins {
@@ -113,8 +113,8 @@ publishing {
 				inceptionYear = '2026'
 				licenses {
 					license {
-						name = 'Solid Self License 1.0'
-						url = 'https://github.com/Cloakyi/solid-self/blob/main/LICENSE'
+						name = 'Cloaki License 1.0'
+						url = 'https://cloaki.de/lizenz/'
 						distribution = 'repo'
 					}
 				}

@@ -3,7 +3,7 @@
   "id": "solidself-test",
   "version": "1.0.0",
   "name": "Solid Self Tests",
-  "license": "LicenseRef-Solid-Self",
+  "license": "LicenseRef-Cloaki",
   "environment": "client",
   "entrypoints": {
     "fabric-client-gametest": ["dev.cloakiy.solidself.test.SolidSelfClientGameTest"]

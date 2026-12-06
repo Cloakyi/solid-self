@@ -9,7 +9,7 @@
 [![Build](https://img.shields.io/github/actions/workflow/status/Cloakyi/solid-self/build.yml?branch=main&style=flat-square&label=Build)](https://github.com/Cloakyi/solid-self/actions/workflows/build.yml)
 ![Minecraft](https://img.shields.io/badge/Minecraft-26.1%20to%2026.3-555?style=flat-square)
 ![Fabric](https://img.shields.io/badge/Loader-Fabric-dbd0b4?style=flat-square)
-[![License](https://img.shields.io/badge/License-Solid%20Self%20License-555?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/License-Cloaki%20License-555?style=flat-square)](LICENSE)
 
 <img src="https://cdn.modrinth.com/data/cached_images/82379814b704589b09448fb9cecb33354e686f40.png" width="820" alt="Before and after: without Solid Self the player is see-through and has no outlines, with Solid Self it is solid and outlined">
 

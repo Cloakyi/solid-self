@@ -3,6 +3,11 @@
 All notable changes to Solid Self are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- License: Solid Self now uses the Cloaki License 1.0, one license for all of Cloaki's projects (also on [cloaki.de/lizenz](https://cloaki.de/lizenz/)). Released versions keep their license: up to 1.2.1 MIT, 1.3.0 to 1.4.0 Solid Self License 1.0 (kept in `LICENSES/`). [FORKING.md](FORKING.md) explains the new rules.
+
 ## [1.4.0] - 2026-12-06
 
 ### Added

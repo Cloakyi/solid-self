@@ -10,7 +10,7 @@
     "sources": "https://github.com/Cloakyi/solid-self",
     "issues": "https://github.com/Cloakyi/solid-self/issues"
   },
-  "license": "LicenseRef-Solid-Self",
+  "license": "LicenseRef-Cloaki",
   "icon": "assets/solidself/icon.png",
   "environment": "client",
   "entrypoints": {

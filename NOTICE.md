@@ -3,7 +3,7 @@
 **Solid Self**
 Copyright (c) 2026 Cloaki, <https://cloaki.de>
 
-Solid Self is released under the [Solid Self License 1.0](LICENSE).
+Solid Self is released under the [Cloaki License 1.0](LICENSE), also on [cloaki.de/lizenz](https://cloaki.de/lizenz/).
 
 ## Who holds the copyright
 
@@ -15,10 +15,11 @@ Older files, releases and commits name the holder as "Cloakiy" or "Cloakyi", and
 
 | Versions | License |
 |---|---|
-| Up to and including 1.2.1, and every commit before the license change | MIT License, as shipped in the `LICENSE` file of that version |
-| Every later version and commit | [Solid Self License 1.0](LICENSE) |
+| Up to and including 1.2.1, and every commit before the first license change | MIT License, as shipped in the `LICENSE` file of that version |
+| 1.3.0 to 1.4.0, and every commit up to 7 December 2026 | [Solid Self License 1.0](LICENSES/Solid-Self-License-1.0.txt) |
+| Every later version and commit | [Cloaki License 1.0](LICENSE) |
 
-A license that was granted for a version cannot be taken back, so the old versions stay under the MIT License. Cloaki asks everyone who uses code from an old version from today on to follow the new rules anyway: keep the notices, link the repository and send an email before commercial use. See [FORKING.md](FORKING.md).
+A license that was granted for a version cannot be taken back, so old versions keep the license they were released under. Cloaki asks everyone who uses code from an old version from today on to follow the Cloaki License anyway. See [FORKING.md](FORKING.md).
 
 ## What belongs to this notice
 
