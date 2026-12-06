@@ -6,9 +6,10 @@ package dev.cloakiy.solidself.test;
 import com.mojang.blaze3d.platform.NativeImage;
 import dev.cloakiy.solidself.SkinMasks;
 import dev.cloakiy.solidself.SolidSelf;
+import dev.cloakiy.solidself.SolidSelfKeyBindsScreen;
 import dev.cloakiy.solidself.SolidSelfScreen;
+import dev.cloakiy.solidself.mixin.KeyBindsScreenAccessor;
 import dev.cloakiy.solidself.compat.MaskTextures;
-import com.mojang.blaze3d.platform.InputConstants;
 import java.io.InputStream;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -105,28 +106,27 @@ public class SolidSelfClientGameTest implements FabricClientGameTest {
         throw new AssertionError("No way to wait for chunks to render");
     }
 
-    /** Opens the settings screen, binds the toggle key to K there and checks that the binding took. */
+    /** Opens the settings screen, then the key binds from there, which must be scrolled to Solid Self. */
     private static void testSettingsScreen(ClientGameTestContext context) {
         context.setScreen(() -> new SolidSelfScreen(null));
         context.waitTick();
         context.takeScreenshot("solidself-settings");
 
-        context.clickScreenButton("Toggle: Not bound");
-        context.getInput().pressKey(InputConstants.KEY_K);
-        context.waitTick();
-        context.takeScreenshot("solidself-settings-bound");
-
-        // The settings key opens the screen from the game as well.
         context.runOnClient(client -> {
             if (!SolidSelf.settingsKey().saveString().equals("key.keyboard.unknown")) {
                 throw new AssertionError("The settings key should be unbound by default");
             }
         });
 
+        context.clickScreenButton("Solid Self Key Binds...");
+        context.waitTicks(2);
+        context.takeScreenshot("solidself-keybinds");
         context.runOnClient(client -> {
-            String bound = SolidSelf.toggleKey().saveString();
-            if (!bound.equals("key.keyboard.k")) {
-                throw new AssertionError("Toggle key should be K, but is " + bound);
+            if (!(dev.cloakiy.solidself.compat.Screens.current(client) instanceof SolidSelfKeyBindsScreen screen)) {
+                throw new AssertionError("The key binds screen did not open");
+            }
+            if (((KeyBindsScreenAccessor) screen).solidself$list().scrollAmount() <= 0) {
+                throw new AssertionError("The key binds screen should be scrolled to Solid Self");
             }
         });
         context.setScreen(() -> null);

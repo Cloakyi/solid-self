@@ -9,7 +9,7 @@
   "solidself.settings.enabled.tooltip": "Schaltet alles darunter auf einmal ein oder aus, auch mit der Umschalttaste. Aus bedeutet Vanilla-Darstellung.",
   "solidself.settings.section.solid": "Solide zeichnen",
   "solidself.settings.players": "Spieler & NPCs",
-  "solidself.settings.players.tooltip": "Spieler, Mannequins und NPCs, die das Spielermodell nutzen. Solide, damit Shader sie erfassen, mit Umrissen und ohne durchsichtige Stellen.",
+  "solidself.settings.players.tooltip": "Spieler, Mannequins und NPCs, die das Spielermodell nutzen. Solide, damit Shader sie erfassen, mit Umrissen und ohne durchsichtige Stellen. Ab Iris 1.12.3 macht Iris das bei Skins ohne halbtransparente Pixel schon selbst, dann ändert Ausschalten dort nichts.",
   "solidself.settings.playerHeads": "Spielerköpfe",
   "solidself.settings.playerHeads.tooltip": "Platzierte Köpfe, Köpfe in Rahmen, gehaltene Köpfe und Köpfe, die Spieler, Mobs oder Rüstungsständer tragen.",
   "solidself.settings.piglins": "Piglins",
@@ -17,10 +17,6 @@
   "solidself.settings.keepSemiTransparentPixels": "Halbtransparente Pixel",
   "solidself.settings.keepSemiTransparentPixels.tooltip": "Halbtransparente Pixel in Spieler-Skins behalten, etwa Glasvisiere oder weiche Kanten. Solide Pixel bleiben solide. Aus zeigt sie ganz sichtbar oder unsichtbar.",
   "solidself.settings.section.controls": "Steuerung",
-  "solidself.settings.key.toggle": "Umschalten: %s",
-  "solidself.settings.key.settings": "Einstellungen: %s",
-  "solidself.settings.key.unbound": "Nicht belegt",
-  "solidself.settings.key.tooltip": "Klicken, dann eine Taste oder Maustaste drücken. Escape entfernt die Belegung.",
-  "solidself.settings.allKeys": "Alle Tastenbelegungen ...",
-  "solidself.settings.allKeys.tooltip": "Öffnet die Tastenbelegung von Minecraft. Die Tasten von Solid Self stehen dort in einer eigenen Kategorie Solid Self."
+  "solidself.settings.keys": "Tastenbelegung von Solid Self ...",
+  "solidself.settings.keys.tooltip": "Öffnet die Tastenbelegung von Minecraft direkt bei Solid Self: die Umschalttaste und die Taste für diese Einstellungen."
 }

@@ -9,7 +9,7 @@
   "solidself.settings.enabled.tooltip": "Turns everything below on or off at once, also with the toggle key. Off means vanilla rendering.",
   "solidself.settings.section.solid": "Draw as solid",
   "solidself.settings.players": "Players & NPCs",
-  "solidself.settings.players.tooltip": "Players, mannequins and NPCs that use the player model. Solid so shaders see them, with outlines and without see-through parts.",
+  "solidself.settings.players.tooltip": "Players, mannequins and NPCs that use the player model. Solid so shaders see them, with outlines and without see-through parts. Iris 1.12.3 and newer already does this itself for skins without semi-transparent pixels, so switching it off may change nothing there.",
   "solidself.settings.playerHeads": "Player heads",
   "solidself.settings.playerHeads.tooltip": "Placed heads, heads in item frames, held heads and heads worn by players, mobs or armor stands.",
   "solidself.settings.piglins": "Piglins",
@@ -17,10 +17,6 @@
   "solidself.settings.keepSemiTransparentPixels": "Semi-transparent pixels",
   "solidself.settings.keepSemiTransparentPixels.tooltip": "Keep semi-transparent pixels in player skins, like glass visors or faded edges. Solid pixels stay solid. Off draws them fully visible or invisible.",
   "solidself.settings.section.controls": "Controls",
-  "solidself.settings.key.toggle": "Toggle: %s",
-  "solidself.settings.key.settings": "Settings: %s",
-  "solidself.settings.key.unbound": "Not bound",
-  "solidself.settings.key.tooltip": "Click, then press a key or mouse button. Escape removes the binding.",
-  "solidself.settings.allKeys": "All Key Binds...",
-  "solidself.settings.allKeys.tooltip": "Opens Minecraft's key binds. Solid Self's keys are in their own Solid Self category there."
+  "solidself.settings.keys": "Solid Self Key Binds...",
+  "solidself.settings.keys.tooltip": "Opens Minecraft's key binds at the Solid Self category: the toggle key and the key for these settings."
 }

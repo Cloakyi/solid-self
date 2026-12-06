@@ -91,14 +91,6 @@ public class SolidSelf implements ClientModInitializer {
         return settingsKey;
     }
 
-    /** Rebinds a key and stores it in options.txt, the same place the Controls screen uses. */
-    public static void rebind(KeyMapping mapping, InputConstants.Key key) {
-        Minecraft client = Minecraft.getInstance();
-        mapping.setKey(key);
-        KeyMapping.resetMapping();
-        client.options.save();
-    }
-
     @Override
     public void onInitializeClient() {
         load();
