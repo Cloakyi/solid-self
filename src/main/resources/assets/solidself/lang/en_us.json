@@ -14,6 +14,8 @@
   "solidself.settings.playerHeads.tooltip": "Makes player heads solid with shaders, whether placed, held or worn.",
   "solidself.settings.piglins": "Piglins",
   "solidself.settings.piglins.tooltip": "Makes piglins solid with shaders.",
+  "solidself.settings.banners": "Banner patterns",
+  "solidself.settings.banners.tooltip": "Makes banner and shield patterns solid with shaders. Soft patterns like gradients stay as they are.",
   "solidself.settings.keepSemiTransparentPixels": "Semi-transparent pixels",
   "solidself.settings.keepSemiTransparentPixels.tooltip": "Keeps see-through spots in skins, like glass visors. Off makes them fully visible or invisible.",
   "solidself.settings.section.controls": "Controls",

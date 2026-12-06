@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "dev.cloakiy.solidself.mixin",
   "compatibilityLevel": "JAVA_25",
-  "client": ["GlassPassMixin", "KeyBindsScreenAccessor", "KeyEntryAccessor", "LivingEntityRendererMixin", "PlayerSkinRenderInfoMixin", "SkinTextureDownloaderMixin"],
+  "client": ["BannerPatternMixin", "GlassPassMixin", "KeyBindsScreenAccessor", "KeyEntryAccessor", "LivingEntityRendererMixin", "PlayerSkinRenderInfoMixin", "SkinTextureDownloaderMixin"],
   "injectors": { "defaultRequire": 1 }
 }

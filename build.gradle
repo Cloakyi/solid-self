@@ -155,6 +155,16 @@ if (project.hasProperty("with_iris") && project.hasProperty("shader_pack")) {
 			new File(runDir, "shaderpacks/${pack.name}.txt").text = "WORLD_OUTLINE=true\nWORLD_OUTLINE_I=2.20\nWORLD_OUTLINE_THICKNESS=3\n"
 			new File(runDir, "config").mkdirs()
 			new File(runDir, "config/iris.properties").text = "enableShaders=true\nshaderPack=${pack.name}\ndisableUpdateMessage=true\n"
+			// A resource pack with a TrueType font for the sign test. It uses a Windows font, so it is
+			// only made where that font exists and is never shipped.
+			def ttf = new File("C:/Windows/Fonts/arial.ttf")
+			if (ttf.exists()) {
+				def ttfPack = new File(runDir, "resourcepacks/ttf-test")
+				copy { from ttf; into new File(ttfPack, "assets/solidself-test/font") }
+				new File(ttfPack, "pack.mcmeta").text = '{"pack":{"description":"TTF test","min_format":[60,0],"max_format":[999,0]}}'
+				new File(ttfPack, "assets/solidself-test/font/ttf.json").text =
+						'{"providers":[{"type":"ttf","file":"solidself-test:arial.ttf","size":11,"oversample":2}]}'
+			}
 		}
 	}
 }

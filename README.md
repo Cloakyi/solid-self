@@ -32,10 +32,11 @@ It happens with different shader packs and isn't caused by your skin or resource
 | Solid players | Players are no longer see-through |
 | Player heads | Placed, held and worn player heads are solid too |
 | Piglins and NPCs | Piglins, piglin brutes, zombified piglins, mannequins and NPCs that use the player model are solid too |
+| Banner patterns | Patterns on banners and shields are solid too, soft gradients stay as they are |
 | Outlines | Shader effects like world outlines include players again |
 | Everyone | Works for you and other players, in singleplayer and on servers |
 | Skin details | Semi-transparent skin pixels stay semi-transparent, without letting anything shine through the solid parts |
-| Settings | Switch players, player heads, piglins and semi-transparent pixels one by one, all in one sorted screen |
+| Settings | Switch players, player heads, piglins, banner patterns and semi-transparent pixels one by one, all in one sorted screen |
 | Toggle | Turn it on and off with a key of your choice or in the settings |
 | Lightweight | Client-side only, a few small mixins |
 
@@ -47,18 +48,20 @@ Invisibility, spectator mode, the first-person hand and entities that are meant 
 ## <img src="https://cdn.modrinth.com/data/cached_images/9d0bf07626db022a6789547fbc2b9f52b9dfb055.png" width="24" alt="Pixel chest icon"> Installation
 
 1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft 26.1 to 26.3 (26.4 follows once it is out)
-2. Download the Solid Self file for your Minecraft version. The version is in the file name, for example `solidself-1.3.0+26.3.jar`
+2. Download the Solid Self file for your Minecraft version. The version is in the file name, for example `solidself-1.4.0+26.3.jar`
 3. Put [Fabric API](https://modrinth.com/mod/fabric-api) and Solid Self into your `mods` folder
 4. Start the game
 
 > [!TIP]
-> Open the settings from [Mod Menu](https://modrinth.com/mod/modmenu) (*Mods › Solid Self › Settings*) or with the key **Open Solid Self settings**. There you can switch players and NPCs, player heads, piglins and semi-transparent skin pixels on or off one by one. Both keys are also in *Options › Controls › Key Binds › Solid Self*.
+> Open the settings from [Mod Menu](https://modrinth.com/mod/modmenu) (*Mods › Solid Self › Settings*) or with the key **Open Solid Self settings**. There you can switch players and NPCs, player heads, piglins, banner patterns and semi-transparent skin pixels on or off one by one. Both keys are also in *Options › Controls › Key Binds › Solid Self*.
 
 ## <img src="https://cdn.modrinth.com/data/cached_images/fa84eeb7ab6355f19b77751e779c50a4ed7087b9.png" width="24" alt="Pixel pickaxe icon"> How it works
 
 Vanilla draws players with the translucent entity render type. Iris draws translucent geometry after the shader's deferred passes, so effects in those passes never see the player.
 
 Solid Self swaps that render type for cutout, the one most mobs use. Players are then drawn together with every other solid entity. Player heads and the piglin family get the same treatment, since vanilla draws them translucent as well. The check looks at the model, so NPC mods that use the player model are covered too.
+
+Banner and shield patterns have their own render type, which Iris draws with its program for translucent blocks. Solid Self draws every pattern whose pixels are either fully there or fully gone with cutout instead, so it is drawn together with the banner cloth. Patterns with soft pixels, like the gradients, keep the vanilla type, since cutout would give them hard edges. Minecraft already marks each sprite when it builds the atlas, so this costs nothing and covers resource packs too.
 
 Cutout can only draw a pixel fully or not at all. To keep semi-transparent skin pixels, Solid Self checks each skin once when it is downloaded. If it has semi-transparent pixels, it is split into two masks:
 
@@ -72,6 +75,7 @@ The solid pass fills the depth buffer first, so glass pixels behind the body are
 | [`LivingEntityRendererMixin.java`](src/main/java/dev/cloakiy/solidself/mixin/LivingEntityRendererMixin.java) | Fix for players, piglins and NPCs |
 | `GlassPassMixin.java` in [`versions/compat`](versions/compat) | Second pass for semi-transparent skin pixels |
 | [`PlayerSkinRenderInfoMixin.java`](src/main/java/dev/cloakiy/solidself/mixin/PlayerSkinRenderInfoMixin.java) | Fix for player heads |
+| [`BannerPatternMixin.java`](src/main/java/dev/cloakiy/solidself/mixin/BannerPatternMixin.java) | Fix for banner and shield patterns |
 | [`SkinTextureDownloaderMixin.java`](src/main/java/dev/cloakiy/solidself/mixin/SkinTextureDownloaderMixin.java) | Reads each downloaded skin once |
 | [`SkinMasks.java`](src/main/java/dev/cloakiy/solidself/SkinMasks.java) | Splits skins into solid and glass masks |
 | [`SolidSelf.java`](src/main/java/dev/cloakiy/solidself/SolidSelf.java) | Toggle key and saved settings |

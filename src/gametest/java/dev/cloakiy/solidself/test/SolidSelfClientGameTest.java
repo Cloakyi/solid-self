@@ -84,10 +84,70 @@ public class SolidSelfClientGameTest implements FabricClientGameTest {
 
             SolidSelf.setEnabled(true);
             SolidSelf.setKeepGlassPixels(true);
+
+            testBannersAndSigns(context, world);
         }
         skin = null;
 
         testSettingsScreen(context);
+    }
+
+    /** A banner with patterns and a sign with text right in front of the camera, with Solid Self on and off. */
+    private static void testBannersAndSigns(ClientGameTestContext context, TestSingleplayerContext world) {
+        // The TrueType font pack is only there in the shader test, see build.gradle.
+        context.runOnClient(client -> {
+            var packs = client.getResourcePackRepository();
+            packs.reload();
+            if (packs.getAvailableIds().contains("file/ttf-test")) {
+                var selected = new java.util.ArrayList<>(packs.getSelectedIds());
+                selected.add("file/ttf-test");
+                packs.setSelected(selected);
+                client.reloadResourcePacks();
+            }
+        });
+        context.waitTicks(60);
+
+        world.getServer().runCommand("tp @e[type=piglin] 0 -200 0");
+        world.getServer().runCommand("tp @a 0 ~ 0 180 20");
+        world.getServer().runCommand("execute at @p run setblock ~-1 ~ ~-3 minecraft:white_banner[rotation=0]"
+                + "{patterns:[{pattern:\"minecraft:gradient\",color:\"blue\"},{pattern:\"minecraft:gradient_up\",color:\"red\"},"
+                + "{pattern:\"minecraft:creeper\",color:\"black\"}]}");
+        world.getServer().runCommand("execute at @p run setblock ~ ~ ~-3 minecraft:white_wool");
+        world.getServer().runCommand("execute at @p run setblock ~1 ~ ~-3 minecraft:oak_sign[rotation=0]"
+                + "{front_text:{messages:[\"Bitmap\",{text:\"TrueType\",font:\"solidself-test:ttf\"},"
+                + "{text:\"TTF Text\",font:\"solidself-test:ttf\"},\"Bitmap\"]}}");
+        context.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
+        context.waitTicks(20);
+
+        SolidSelf.setEnabled(true);
+        context.waitTicks(5);
+        context.takeScreenshot("solidself-banner-sign-on");
+
+        SolidSelf.setEnabled(false);
+        context.waitTicks(5);
+        context.takeScreenshot("solidself-banner-sign-vanilla");
+        SolidSelf.setEnabled(true);
+
+        if (context.computeOnClient(client -> setShaders(false))) {
+            context.waitTicks(20);
+            context.takeScreenshot("solidself-banner-sign-noshader");
+            context.runOnClient(client -> setShaders(true));
+            context.waitTicks(20);
+        }
+    }
+
+    /** Turns Iris shaders on or off through its API, if Iris is there. */
+    private static boolean setShaders(boolean on) {
+        try {
+            Object api = Class.forName("net.irisshaders.iris.api.v0.IrisApi").getMethod("getInstance").invoke(null);
+            Object config = api.getClass().getMethod("getConfig").invoke(api);
+            config.getClass().getMethod("setShadersEnabledAndApply", boolean.class).invoke(config, on);
+            return true;
+        } catch (ClassNotFoundException e) {
+            return false;
+        } catch (ReflectiveOperationException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /** getConnection() since Fabric API for 26.2, getClientLevel() before. The test source is shared by all targets. */

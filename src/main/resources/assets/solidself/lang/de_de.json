@@ -14,6 +14,8 @@
   "solidself.settings.playerHeads.tooltip": "Macht Spielerköpfe mit Shadern solide, egal ob platziert, gehalten oder getragen.",
   "solidself.settings.piglins": "Piglins",
   "solidself.settings.piglins.tooltip": "Macht Piglins mit Shadern solide.",
+  "solidself.settings.banners": "Bannermuster",
+  "solidself.settings.banners.tooltip": "Macht Muster auf Bannern und Schilden mit Shadern solide. Weiche Muster wie Farbverläufe bleiben, wie sie sind.",
   "solidself.settings.keepSemiTransparentPixels": "Halbtransparente Pixel",
   "solidself.settings.keepSemiTransparentPixels.tooltip": "Behält durchsichtige Stellen im Skin, etwa Glasvisiere. Aus macht sie ganz sichtbar oder unsichtbar.",
   "solidself.settings.section.controls": "Steuerung",

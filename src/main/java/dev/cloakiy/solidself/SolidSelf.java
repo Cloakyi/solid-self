@@ -38,6 +38,8 @@ public class SolidSelf implements ClientModInitializer {
         PLAYER_HEADS("playerHeads"),
         /** Piglins, piglin brutes and zombified piglins. */
         PIGLINS("piglins"),
+        /** Banner and shield patterns without soft pixels. */
+        BANNERS("banners"),
         /** Keep semi-transparent skin pixels, see {@link SkinMasks}. */
         SEMI_TRANSPARENT_PIXELS("keepSemiTransparentPixels");
 

@@ -54,6 +54,7 @@ public class SolidSelfScreen extends Screen {
         parts.add(rows.addChild(toggle(Setting.PLAYERS, COLUMN)));
         parts.add(rows.addChild(toggle(Setting.PLAYER_HEADS, COLUMN)));
         parts.add(rows.addChild(toggle(Setting.PIGLINS, COLUMN)));
+        parts.add(rows.addChild(toggle(Setting.BANNERS, COLUMN)));
         parts.add(rows.addChild(toggle(Setting.SEMI_TRANSPARENT_PIXELS, COLUMN)));
 
         rows.addChild(heading("solidself.settings.section.controls"), 2, grid.newCellSettings().paddingTop(6));
