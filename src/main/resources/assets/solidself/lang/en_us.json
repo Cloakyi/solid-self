@@ -6,17 +6,17 @@
   "message.solidself.disabled": "Solid Self: disabled",
   "solidself.settings.title": "Solid Self Settings",
   "solidself.settings.enabled": "Solid Self",
-  "solidself.settings.enabled.tooltip": "Turns everything below on or off at once, also with the toggle key. Off means vanilla rendering.",
+  "solidself.settings.enabled.tooltip": "Turns Solid Self on or off. The toggle key does the same.",
   "solidself.settings.section.solid": "Draw as solid",
   "solidself.settings.players": "Players & NPCs",
-  "solidself.settings.players.tooltip": "Players, mannequins and NPCs that use the player model. Solid so shaders see them, with outlines and without see-through parts. Iris 1.12.3 and newer already does this itself for skins without semi-transparent pixels, so switching it off may change nothing there.",
+  "solidself.settings.players.tooltip": "Makes players and NPCs solid with shaders. Newer Iris versions often do this on their own.",
   "solidself.settings.playerHeads": "Player heads",
-  "solidself.settings.playerHeads.tooltip": "Placed heads, heads in item frames, held heads and heads worn by players, mobs or armor stands.",
+  "solidself.settings.playerHeads.tooltip": "Makes player heads solid with shaders, whether placed, held or worn.",
   "solidself.settings.piglins": "Piglins",
-  "solidself.settings.piglins.tooltip": "Piglins, piglin brutes and zombified piglins. Vanilla draws them see-through like players.",
+  "solidself.settings.piglins.tooltip": "Makes piglins solid with shaders.",
   "solidself.settings.keepSemiTransparentPixels": "Semi-transparent pixels",
-  "solidself.settings.keepSemiTransparentPixels.tooltip": "Keep semi-transparent pixels in player skins, like glass visors or faded edges. Solid pixels stay solid. Off draws them fully visible or invisible.",
+  "solidself.settings.keepSemiTransparentPixels.tooltip": "Keeps see-through spots in skins, like glass visors. Off makes them fully visible or invisible.",
   "solidself.settings.section.controls": "Controls",
   "solidself.settings.keys": "Solid Self Key Binds...",
-  "solidself.settings.keys.tooltip": "Opens Minecraft's key binds at the Solid Self category: the toggle key and the key for these settings."
+  "solidself.settings.keys.tooltip": "Opens Minecraft's key binds right at Solid Self."
 }

@@ -6,17 +6,17 @@
   "message.solidself.disabled": "Solid Self: deaktiviert",
   "solidself.settings.title": "Solid Self Einstellungen",
   "solidself.settings.enabled": "Solid Self",
-  "solidself.settings.enabled.tooltip": "Schaltet alles darunter auf einmal ein oder aus, auch mit der Umschalttaste. Aus bedeutet Vanilla-Darstellung.",
+  "solidself.settings.enabled.tooltip": "Schaltet Solid Self ein oder aus. Die Umschalttaste macht dasselbe.",
   "solidself.settings.section.solid": "Solide zeichnen",
   "solidself.settings.players": "Spieler & NPCs",
-  "solidself.settings.players.tooltip": "Spieler, Mannequins und NPCs, die das Spielermodell nutzen. Solide, damit Shader sie erfassen, mit Umrissen und ohne durchsichtige Stellen. Ab Iris 1.12.3 macht Iris das bei Skins ohne halbtransparente Pixel schon selbst, dann ändert Ausschalten dort nichts.",
+  "solidself.settings.players.tooltip": "Macht Spieler und NPCs mit Shadern solide. Neuere Iris-Versionen machen das oft schon selbst.",
   "solidself.settings.playerHeads": "Spielerköpfe",
-  "solidself.settings.playerHeads.tooltip": "Platzierte Köpfe, Köpfe in Rahmen, gehaltene Köpfe und Köpfe, die Spieler, Mobs oder Rüstungsständer tragen.",
+  "solidself.settings.playerHeads.tooltip": "Macht Spielerköpfe mit Shadern solide, egal ob platziert, gehalten oder getragen.",
   "solidself.settings.piglins": "Piglins",
-  "solidself.settings.piglins.tooltip": "Piglins, Piglin-Barbaren und zombifizierte Piglins. Vanilla zeichnet sie wie Spieler durchsichtig.",
+  "solidself.settings.piglins.tooltip": "Macht Piglins mit Shadern solide.",
   "solidself.settings.keepSemiTransparentPixels": "Halbtransparente Pixel",
-  "solidself.settings.keepSemiTransparentPixels.tooltip": "Halbtransparente Pixel in Spieler-Skins behalten, etwa Glasvisiere oder weiche Kanten. Solide Pixel bleiben solide. Aus zeigt sie ganz sichtbar oder unsichtbar.",
+  "solidself.settings.keepSemiTransparentPixels.tooltip": "Behält durchsichtige Stellen im Skin, etwa Glasvisiere. Aus macht sie ganz sichtbar oder unsichtbar.",
   "solidself.settings.section.controls": "Steuerung",
   "solidself.settings.keys": "Tastenbelegung von Solid Self ...",
-  "solidself.settings.keys.tooltip": "Öffnet die Tastenbelegung von Minecraft direkt bei Solid Self: die Umschalttaste und die Taste für diese Einstellungen."
+  "solidself.settings.keys.tooltip": "Öffnet die Minecraft-Tastenbelegung direkt bei Solid Self."
 }
