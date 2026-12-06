@@ -71,6 +71,12 @@ public class SolidSelfClientGameTest implements FabricClientGameTest {
             context.waitTicks(5);
             context.takeScreenshot("solidself-masks-off");
 
+            SolidSelf.setKeepGlassPixels(true);
+            SolidSelf.Setting.PIGLINS.set(false);
+            context.waitTicks(5);
+            context.takeScreenshot("solidself-piglins-off");
+            SolidSelf.Setting.PIGLINS.set(true);
+
             SolidSelf.setEnabled(false);
             context.waitTicks(5);
             context.takeScreenshot("solidself-vanilla");
@@ -105,10 +111,17 @@ public class SolidSelfClientGameTest implements FabricClientGameTest {
         context.waitTick();
         context.takeScreenshot("solidself-settings");
 
-        context.clickScreenButton("Toggle key: Not bound");
+        context.clickScreenButton("Toggle: Not bound");
         context.getInput().pressKey(InputConstants.KEY_K);
         context.waitTick();
         context.takeScreenshot("solidself-settings-bound");
+
+        // The settings key opens the screen from the game as well.
+        context.runOnClient(client -> {
+            if (!SolidSelf.settingsKey().saveString().equals("key.keyboard.unknown")) {
+                throw new AssertionError("The settings key should be unbound by default");
+            }
+        });
 
         context.runOnClient(client -> {
             String bound = SolidSelf.toggleKey().saveString();

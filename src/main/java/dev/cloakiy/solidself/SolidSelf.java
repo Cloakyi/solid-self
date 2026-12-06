@@ -4,6 +4,7 @@
 package dev.cloakiy.solidself;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import dev.cloakiy.solidself.compat.Screens;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
@@ -27,38 +28,73 @@ public class SolidSelf implements ClientModInitializer {
     private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     private static final Path CONFIG = FabricLoader.getInstance().getConfigDir().resolve(MOD_ID + ".properties");
 
-    // Read by the render thread, written by the main thread and the settings screen.
-    private static volatile boolean enabled = true;
-    private static volatile boolean keepGlassPixels = true;
+    /** One on/off setting, stored in config/solidself.properties under its key. */
+    public enum Setting {
+        /** Master switch, also flipped by the toggle key. Off means vanilla rendering everywhere. */
+        ENABLED("enabled"),
+        /** Players, mannequins and NPC mods that use the player model. */
+        PLAYERS("players"),
+        /** Placed, held, framed and worn player heads. */
+        PLAYER_HEADS("playerHeads"),
+        /** Piglins, piglin brutes and zombified piglins. */
+        PIGLINS("piglins"),
+        /** Keep semi-transparent skin pixels, see {@link SkinMasks}. */
+        SEMI_TRANSPARENT_PIXELS("keepSemiTransparentPixels");
+
+        final String key;
+        // Read by the render thread, written by the main thread.
+        volatile boolean value = true;
+
+        Setting(String key) {
+            this.key = key;
+        }
+
+        public boolean get() {
+            return value;
+        }
+
+        public void set(boolean value) {
+            this.value = value;
+            save();
+        }
+    }
+
     private static KeyMapping toggleKey;
+    private static KeyMapping settingsKey;
 
     public static boolean isEnabled() {
-        return enabled;
+        return Setting.ENABLED.value;
     }
 
     public static void setEnabled(boolean value) {
-        enabled = value;
-        save();
+        Setting.ENABLED.set(value);
     }
 
-    /** Whether semi-transparent skin pixels are kept, see {@link SkinMasks}. */
+    /** Whether a part is drawn solid: the master switch and the part's own switch are both on. */
+    public static boolean isActive(Setting part) {
+        return Setting.ENABLED.value && part.value;
+    }
+
     public static boolean keepGlassPixels() {
-        return keepGlassPixels;
+        return Setting.SEMI_TRANSPARENT_PIXELS.value;
     }
 
     public static void setKeepGlassPixels(boolean value) {
-        keepGlassPixels = value;
-        save();
+        Setting.SEMI_TRANSPARENT_PIXELS.set(value);
     }
 
     public static KeyMapping toggleKey() {
         return toggleKey;
     }
 
-    /** Rebinds the toggle key and stores it in options.txt, the same place the Controls screen uses. */
-    public static void setToggleKey(InputConstants.Key key) {
+    public static KeyMapping settingsKey() {
+        return settingsKey;
+    }
+
+    /** Rebinds a key and stores it in options.txt, the same place the Controls screen uses. */
+    public static void rebind(KeyMapping mapping, InputConstants.Key key) {
         Minecraft client = Minecraft.getInstance();
-        toggleKey.setKey(key);
+        mapping.setKey(key);
         KeyMapping.resetMapping();
         client.options.save();
     }
@@ -67,19 +103,24 @@ public class SolidSelf implements ClientModInitializer {
     public void onInitializeClient() {
         load();
 
+        // Both keys show up under Options > Controls > Key Binds > Solid Self. Unbound by default.
         KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, MOD_ID));
-        // Unbound by default. Players pick their own key in the settings screen or in Controls.
         toggleKey = KeyMappingHelper.registerKeyMapping(
                 new KeyMapping("key.solidself.toggle", InputConstants.UNKNOWN.getValue(), category));
+        settingsKey = KeyMappingHelper.registerKeyMapping(
+                new KeyMapping("key.solidself.settings", InputConstants.UNKNOWN.getValue(), category));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (toggleKey.consumeClick()) {
-                setEnabled(!enabled);
+                setEnabled(!isEnabled());
                 if (client.player != null) {
-                    client.player.sendOverlayMessage(enabled
+                    client.player.sendOverlayMessage(isEnabled()
                             ? Component.translatable("message.solidself.enabled").withStyle(ChatFormatting.GREEN)
                             : Component.translatable("message.solidself.disabled").withStyle(ChatFormatting.RED));
                 }
+            }
+            while (settingsKey.consumeClick()) {
+                if (Screens.current(client) == null) Screens.open(client, new SolidSelfScreen(null));
             }
         });
     }
@@ -89,8 +130,9 @@ public class SolidSelf implements ClientModInitializer {
         Properties props = new Properties();
         try (Reader reader = Files.newBufferedReader(CONFIG)) {
             props.load(reader);
-            enabled = Boolean.parseBoolean(props.getProperty("enabled", "true"));
-            keepGlassPixels = Boolean.parseBoolean(props.getProperty("keepSemiTransparentPixels", "true"));
+            for (Setting setting : Setting.values()) {
+                setting.value = Boolean.parseBoolean(props.getProperty(setting.key, "true"));
+            }
         } catch (IOException e) {
             LOGGER.warn("Could not read {}", CONFIG, e);
         }
@@ -98,8 +140,9 @@ public class SolidSelf implements ClientModInitializer {
 
     private static void save() {
         Properties props = new Properties();
-        props.setProperty("enabled", Boolean.toString(enabled));
-        props.setProperty("keepSemiTransparentPixels", Boolean.toString(keepGlassPixels));
+        for (Setting setting : Setting.values()) {
+            props.setProperty(setting.key, Boolean.toString(setting.value));
+        }
         try (Writer writer = Files.newBufferedWriter(CONFIG)) {
             props.store(writer, "Solid Self");
         } catch (IOException e) {

@@ -11,7 +11,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Piglins, piglin brutes and zombified piglins are solid as well. Vanilla draws them translucent like players, so they turned see-through with shaders
 - NPC mods that draw their characters with the player model are covered too
 - Semi-transparent skin pixels are kept: skins that have them are split into a solid mask, drawn with the other solid entities, and a glass mask, drawn afterwards. Solid pixels stay solid and nothing shines through them
-- Settings screen in Mod Menu: turn Solid Self and semi-transparent skin pixels on or off, and bind the toggle key
+- Settings screen, sorted into the master switch, what is drawn solid and the controls. Players and NPCs, player heads, piglins and semi-transparent skin pixels each have their own switch
+- Open the settings from Mod Menu or with a new key, *Open Solid Self settings*. Both keys are also in Minecraft's own *Controls › Key Binds* under *Solid Self*, and the settings link straight to it
 - Automated client test that renders a player with a semi-transparent skin and a piglin
 
 ### Changed

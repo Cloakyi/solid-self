@@ -5,6 +5,7 @@ package dev.cloakiy.solidself.mixin;
 
 import dev.cloakiy.solidself.SkinMasks;
 import dev.cloakiy.solidself.SolidSelf;
+import dev.cloakiy.solidself.SolidSelf.Setting;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.monster.piglin.AbstractPiglinModel;
 import net.minecraft.client.model.player.PlayerModel;
@@ -40,7 +41,8 @@ public abstract class LivingEntityRendererMixin {
 
         Model<?> model = ((LivingEntityRenderer<?, ?, ?>) (Object) this).getModel();
         boolean player = model instanceof PlayerModel;
-        if (!player && !(model instanceof AbstractPiglinModel)) return;
+        if (player ? !SolidSelf.isActive(Setting.PLAYERS)
+                : !(model instanceof AbstractPiglinModel) || !SolidSelf.isActive(Setting.PIGLINS)) return;
 
         Identifier texture = solidself$texture(state);
         if (cir.getReturnValue() != RenderTypes.entityTranslucent(texture)) return;

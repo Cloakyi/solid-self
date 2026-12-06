@@ -15,4 +15,8 @@ public final class Screens {
     public static void open(Minecraft minecraft, @Nullable Screen screen) {
         minecraft.setScreen(screen);
     }
+
+    public static @Nullable Screen current(Minecraft minecraft) {
+        return minecraft.screen;
+    }
 }

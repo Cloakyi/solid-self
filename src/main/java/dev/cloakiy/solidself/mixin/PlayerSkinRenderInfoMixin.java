@@ -27,7 +27,7 @@ public abstract class PlayerSkinRenderInfoMixin {
 
     @Inject(method = "renderType", at = @At("RETURN"), cancellable = true)
     private void solidself$useCutout(CallbackInfoReturnable<RenderType> cir) {
-        if (!SolidSelf.isEnabled()) return;
+        if (!SolidSelf.isActive(SolidSelf.Setting.PLAYER_HEADS)) return;
 
         Identifier texture = this.playerSkin.body().texturePath();
         if (cir.getReturnValue() == RenderTypes.entityTranslucent(texture)) {

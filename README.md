@@ -35,6 +35,7 @@ It happens with different shader packs and isn't caused by your skin or resource
 | Outlines | Shader effects like world outlines include players again |
 | Everyone | Works for you and other players, in singleplayer and on servers |
 | Skin details | Semi-transparent skin pixels stay semi-transparent, without letting anything shine through the solid parts |
+| Settings | Switch players, player heads, piglins and semi-transparent pixels one by one, all in one sorted screen |
 | Toggle | Turn it on and off with a key of your choice or in the settings |
 | Lightweight | Client-side only, a few small mixins |
 
@@ -51,7 +52,7 @@ Invisibility, spectator mode, the first-person hand and entities that are meant 
 4. Start the game
 
 > [!TIP]
-> With [Mod Menu](https://modrinth.com/mod/modmenu) installed, open *Mods › Solid Self › Settings* to turn the fix and semi-transparent skin pixels on or off and to bind the toggle key. Without Mod Menu, bind **Toggle Solid Self** under *Options › Controls › Key Binds › Solid Self*.
+> Open the settings from [Mod Menu](https://modrinth.com/mod/modmenu) (*Mods › Solid Self › Settings*) or with the key **Open Solid Self settings**. There you can switch players and NPCs, player heads, piglins and semi-transparent skin pixels on or off one by one. Both keys are also in *Options › Controls › Key Binds › Solid Self*.
 
 ## <img src="https://cdn.modrinth.com/data/cached_images/fa84eeb7ab6355f19b77751e779c50a4ed7087b9.png" width="24" alt="Pixel pickaxe icon"> How it works
 
