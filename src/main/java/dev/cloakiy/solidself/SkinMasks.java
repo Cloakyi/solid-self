@@ -4,12 +4,13 @@
 package dev.cloakiy.solidself;
 
 import com.mojang.blaze3d.platform.NativeImage;
+import dev.cloakiy.solidself.compat.MaskTextures;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureManager;
-import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 
@@ -30,13 +31,14 @@ import org.jspecify.annotations.Nullable;
  */
 public final class SkinMasks {
     private static final Map<Identifier, Masks> MASKS = new ConcurrentHashMap<>();
+    /** Solid pass render type to glass pass render type, read by the renderer once per entity and frame. */
+    private static final Map<RenderType, RenderType> GLASS_BY_SOLID = new ConcurrentHashMap<>();
 
-    public record Masks(Identifier solid, Identifier glass, TextureResources solidTexture, TextureResources glassTexture) {
+    public record Masks(Identifier solid, Identifier glass, RenderType solidType, RenderType glassType) {
         void release(TextureManager textures) {
-            textures.release(solid);
-            textures.release(glass);
-            solidTexture.close();
-            glassTexture.close();
+            GLASS_BY_SOLID.remove(solidType);
+            MaskTextures.release(textures, solid);
+            MaskTextures.release(textures, glass);
         }
     }
 
@@ -45,6 +47,11 @@ public final class SkinMasks {
 
     public static @Nullable Masks get(Identifier skin) {
         return MASKS.get(skin);
+    }
+
+    /** The glass pass for a solid mask render type, or null for every other render type. */
+    public static @Nullable RenderType glassTypeFor(RenderType solidType) {
+        return GLASS_BY_SOLID.isEmpty() ? null : GLASS_BY_SOLID.get(solidType);
     }
 
     /** Called with the final skin image before vanilla registers it. Runs off the main thread. */
@@ -68,6 +75,9 @@ public final class SkinMasks {
             }
         }
 
+        // Nothing to build and nothing old to replace: skip the main thread task. This is the common case.
+        if (solid == null && !MASKS.containsKey(skin)) return;
+
         NativeImage solidImage = solid;
         NativeImage glassImage = glass;
         Minecraft.getInstance().execute(() -> register(skin, solidImage, glassImage));
@@ -90,15 +100,14 @@ public final class SkinMasks {
         if (old != null) old.release(textures);
         if (solid == null || glass == null) return;
 
-        try (solid; glass) {
-            String base = skin.getNamespace() + "/" + skin.getPath();
-            Identifier solidId = Identifier.fromNamespaceAndPath(SolidSelf.MOD_ID, base + "/solid");
-            Identifier glassId = Identifier.fromNamespaceAndPath(SolidSelf.MOD_ID, base + "/glass");
-            TextureResources solidTexture = TextureResources.from2dImage(solidId::toString, solid);
-            TextureResources glassTexture = TextureResources.from2dImage(glassId::toString, glass);
-            textures.registerProvider(solidId, new ExternalTextureProvider(solidTexture));
-            textures.registerProvider(glassId, new ExternalTextureProvider(glassTexture));
-            MASKS.put(skin, new Masks(solidId, glassId, solidTexture, glassTexture));
-        }
+        String base = skin.getNamespace() + "/" + skin.getPath();
+        Identifier solidId = Identifier.fromNamespaceAndPath(SolidSelf.MOD_ID, base + "/solid");
+        Identifier glassId = Identifier.fromNamespaceAndPath(SolidSelf.MOD_ID, base + "/glass");
+        MaskTextures.register(textures, solidId, solid);
+        MaskTextures.register(textures, glassId, glass);
+        RenderType solidType = RenderTypes.entityCutout(solidId);
+        RenderType glassType = RenderTypes.entityTranslucent(glassId, false);
+        MASKS.put(skin, new Masks(solidId, glassId, solidType, glassType));
+        GLASS_BY_SOLID.put(solidType, glassType);
     }
 }

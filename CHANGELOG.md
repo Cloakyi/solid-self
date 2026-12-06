@@ -3,17 +3,28 @@
 All notable changes to Solid Self are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [1.3.0] - Unreleased
+## [1.3.0] - 2026-12-06
 
 ### Added
-- Support for Minecraft 26.4. This version needs 26.4, Solid Self 1.2.1 stays available for 26.2 and 26.3
+- Backport to Minecraft 26.1, 26.1.1 and 26.1.2, the versions where the Iris problem started ([#1](https://github.com/Cloakyi/solid-self/issues/1))
+- Support for Minecraft 26.4, released as soon as 26.4 is out
+- Piglins, piglin brutes and zombified piglins are solid as well. Vanilla draws them translucent like players, so they turned see-through with shaders
+- NPC mods that draw their characters with the player model are covered too
 - Semi-transparent skin pixels are kept: skins that have them are split into a solid mask, drawn with the other solid entities, and a glass mask, drawn afterwards. Solid pixels stay solid and nothing shines through them
 - Settings screen in Mod Menu: turn Solid Self and semi-transparent skin pixels on or off, and bind the toggle key
-- Automated client test that renders a player with a semi-transparent skin
+- Automated client test that renders a player with a semi-transparent skin and a piglin
 
 ### Changed
-- New license: the Solid Self License 1.0 replaces the MIT License for this and all later versions. It keeps the MIT permissions and adds three conditions: keep the notices, link the original repository visibly, and send an email to info@cloaki.de before commercial use. Versions up to 1.2.1 stay under the MIT License.
+- There is now one file per Minecraft version: 26.1, 26.2, 26.3 and 26.4. Pick the one that matches your game
+- New license: the Solid Self License 1.0 replaces the MIT License for this and all later versions, the backports included. It keeps the MIT permissions and adds three conditions: keep the notices, link the original repository visibly, and send an email to info@cloaki.de before commercial use. Versions up to 1.2.1 stay under the MIT License.
 - Unified copyright notices (Cloaki, cloaki.de), added `NOTICE.md` and `FORKING.md`, and added license headers to the source files
+
+### Performance
+- Skins without semi-transparent pixels no longer schedule any work on the main thread
+- The glass pass is found with one map lookup on the render type, so entities other than players cost nothing extra
+
+### Fixed
+- The settings could be read by the render thread before a change from the settings screen became visible to it
 
 ## [1.2.1] - 2026-11-15
 
@@ -44,6 +55,7 @@ First public release.
 - Requires Fabric API
 - Semi-transparent skin pixels are shown either fully visible or fully invisible
 
+[1.3.0]: https://github.com/Cloakyi/solid-self/releases/tag/v1.3.0
 [1.2.1]: https://github.com/Cloakyi/solid-self/releases/tag/v1.2.1
 [1.2.0]: https://github.com/Cloakyi/solid-self/releases/tag/v1.2.0
 [1.1.0]: https://github.com/Cloakyi/solid-self/releases/tag/v1.1.0

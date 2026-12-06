@@ -6,9 +6,20 @@ plugins {
 	id 'maven-publish'
 }
 
+// One build per Minecraft target, picked with -Pmc_target=<name>. The settings for each
+// target are in versions/<name>/gradle.properties. Code that differs between Minecraft versions
+// lives in versions/compat/<part>, and each target lists the parts it needs in compat_parts.
+def target = new Properties()
+file("versions/${project.mc_target}/gradle.properties").withInputStream { target.load(it) }
+target.each { key, value -> if (!project.hasProperty(key)) project.ext.set(key, value) }
+
+version = "${project.mod_version}+${project.mc_target}"
+
 base {
 	archivesName = project.archives_name
 }
+
+project.compat_parts.split(",").each { sourceSets.main.java.srcDir("versions/compat/${it.trim()}") }
 
 loom {
 	mods {
@@ -44,11 +55,11 @@ dependencies {
 }
 
 processResources {
-	def version = project.version
-	inputs.property "version", version
+	def props = [version: project.version, minecraft_range: project.minecraft_range]
+	inputs.properties props
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version
+		expand props
 	}
 }
 

@@ -12,6 +12,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        mc_target: ['26.1', '26.2', '26.3', '26.4']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -20,8 +23,8 @@ jobs:
           java-version: 25
       - uses: gradle/actions/setup-gradle@v4
       - name: Build
-        run: ./gradlew build
+        run: ./gradlew build -Pmc_target=${{ matrix.mc_target }}
       - uses: actions/upload-artifact@v4
         with:
-          name: solidself
+          name: solidself-${{ matrix.mc_target }}
           path: build/libs/*.jar

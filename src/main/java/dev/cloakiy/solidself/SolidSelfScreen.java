@@ -4,6 +4,7 @@
 package dev.cloakiy.solidself;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import dev.cloakiy.solidself.compat.Screens;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
@@ -52,7 +53,7 @@ public class SolidSelfScreen extends Screen {
                     updateKeyButton();
                 })
                 .width(WIDTH)
-                .tooltip(Component.translatable("solidself.settings.key.tooltip"))
+                .tooltip(Tooltip.create(Component.translatable("solidself.settings.key.tooltip")))
                 .build());
         updateKeyButton();
 
@@ -104,6 +105,6 @@ public class SolidSelfScreen extends Screen {
 
     @Override
     public void onClose() {
-        minecraft.gui.setScreen(parent);
+        Screens.open(minecraft, parent);
     }
 }

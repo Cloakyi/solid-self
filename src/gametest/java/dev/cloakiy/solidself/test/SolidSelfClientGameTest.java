@@ -7,14 +7,13 @@ import com.mojang.blaze3d.platform.NativeImage;
 import dev.cloakiy.solidself.SkinMasks;
 import dev.cloakiy.solidself.SolidSelf;
 import dev.cloakiy.solidself.SolidSelfScreen;
+import dev.cloakiy.solidself.compat.MaskTextures;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.io.InputStream;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.client.CameraType;
-import net.minecraft.client.renderer.texture.ExternalTextureProvider;
-import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 
 /**
@@ -42,9 +41,7 @@ public class SolidSelfClientGameTest implements FabricClientGameTest {
 
             // Same steps as a downloaded skin: masks first, then the skin itself.
             SkinMasks.onSkinLoaded(TEST_SKIN, image);
-            client.getTextureManager().registerProvider(TEST_SKIN,
-                    new ExternalTextureProvider(TextureResources.from2dImage(TEST_SKIN::toString, image)));
-            image.close();
+            MaskTextures.register(client.getTextureManager(), TEST_SKIN, image);
         });
         context.waitTick();
         context.runOnClient(client -> {
@@ -57,7 +54,9 @@ public class SolidSelfClientGameTest implements FabricClientGameTest {
             world.getServer().runCommand("time set noon");
             world.getServer().runCommand("weather clear");
             world.getServer().runCommand("tp @a 0 ~ 0 180 10");
-            world.getConnection().waitForChunksRender();
+            // A piglin next to the player, which Solid Self also draws as solid.
+            world.getServer().runCommand("execute at @p run summon piglin ^1.5 ^ ^3 {NoAI:1b,IsImmuneToZombification:1b,Rotation:[0f,0f]}");
+            waitForChunksRender(world);
             context.runOnClient(client -> {
                 client.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
             });
@@ -82,6 +81,22 @@ public class SolidSelfClientGameTest implements FabricClientGameTest {
         skin = null;
 
         testSettingsScreen(context);
+    }
+
+    /** getConnection() since Fabric API for 26.2, getClientLevel() before. The test source is shared by all targets. */
+    private static void waitForChunksRender(TestSingleplayerContext world) {
+        for (String getter : new String[] {"getConnection", "getClientLevel"}) {
+            try {
+                java.lang.reflect.Method get = TestSingleplayerContext.class.getMethod(getter);
+                get.getReturnType().getMethod("waitForChunksRender").invoke(get.invoke(world));
+                return;
+            } catch (NoSuchMethodException e) {
+                // try the next one
+            } catch (ReflectiveOperationException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        throw new AssertionError("No way to wait for chunks to render");
     }
 
     /** Opens the settings screen, binds the toggle key to K there and checks that the binding took. */

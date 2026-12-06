@@ -5,7 +5,7 @@
   "message.solidself.disabled": "Solid Self: disabled",
   "solidself.settings.title": "Solid Self Settings",
   "solidself.settings.enabled": "Solid players",
-  "solidself.settings.enabled.tooltip": "Draw players as solid so shaders see them. Off means vanilla rendering.",
+  "solidself.settings.enabled.tooltip": "Draw players, piglins and NPCs as solid so shaders see them. Off means vanilla rendering.",
   "solidself.settings.glass": "Semi-transparent skin pixels",
   "solidself.settings.glass.tooltip": "Keep semi-transparent pixels in skins, like glass visors or faded edges. Solid pixels stay solid. Off draws them fully visible or invisible.",
   "solidself.settings.key": "Toggle key: %s",

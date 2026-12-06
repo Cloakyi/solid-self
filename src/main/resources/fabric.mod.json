@@ -3,7 +3,7 @@
   "id": "solidself",
   "version": "${version}",
   "name": "Solid Self",
-  "description": "Renders players as solid so Iris shader effects like world outlines include them and they no longer look see-through. Semi-transparent skin pixels are kept. Toggle it with a key or in the settings.",
+  "description": "Renders players, piglins and NPCs as solid so Iris shader effects like world outlines include them and they no longer look see-through. Semi-transparent skin pixels are kept. Toggle it with a key or in the settings.",
   "authors": [{ "name": "Cloaki", "contact": { "homepage": "https://cloaki.de" } }],
   "contact": {
     "homepage": "https://modrinth.com/mod/solid-self",
@@ -19,7 +19,7 @@
   },
   "mixins": ["solidself.mixins.json"],
   "depends": {
-    "minecraft": ">=26.4- <26.5",
+    "minecraft": "${minecraft_range}",
     "fabricloader": ">=0.20.0",
     "fabric-key-mapping-api-v1": "*",
     "fabric-lifecycle-events-v1": "*"

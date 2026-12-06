@@ -27,8 +27,9 @@ public class SolidSelf implements ClientModInitializer {
     private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     private static final Path CONFIG = FabricLoader.getInstance().getConfigDir().resolve(MOD_ID + ".properties");
 
-    private static boolean enabled = true;
-    private static boolean keepGlassPixels = true;
+    // Read by the render thread, written by the main thread and the settings screen.
+    private static volatile boolean enabled = true;
+    private static volatile boolean keepGlassPixels = true;
     private static KeyMapping toggleKey;
 
     public static boolean isEnabled() {

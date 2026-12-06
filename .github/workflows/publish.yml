@@ -18,14 +18,22 @@ jobs:
           distribution: temurin
           java-version: 25
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build
-        run: ./gradlew build
-      - name: Attach jar to the release
+      - name: Build every released target
+        run: |
+          targets=$(grep '^release_targets=' gradle.properties | cut -d= -f2 | tr ',' ' ')
+          for t in $targets; do
+            ./gradlew build -Pmc_target=$t
+          done
+      - name: Attach the jars to the release
         run: gh release upload "${{ github.event.release.tag_name }}" $(ls build/libs/*.jar | grep -v -- '-sources') --clobber
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Publish to GitHub Packages
-        run: ./gradlew publish
+        run: |
+          targets=$(grep '^release_targets=' gradle.properties | cut -d= -f2 | tr ',' ' ')
+          for t in $targets; do
+            ./gradlew publish -Pmc_target=$t
+          done
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

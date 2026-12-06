@@ -5,7 +5,7 @@
   "message.solidself.disabled": "Solid Self: deaktiviert",
   "solidself.settings.title": "Solid Self Einstellungen",
   "solidself.settings.enabled": "Solide Spieler",
-  "solidself.settings.enabled.tooltip": "Spieler solide zeichnen, damit Shader sie erfassen. Aus bedeutet Vanilla-Darstellung.",
+  "solidself.settings.enabled.tooltip": "Spieler, Piglins und NPCs solide zeichnen, damit Shader sie erfassen. Aus bedeutet Vanilla-Darstellung.",
   "solidself.settings.glass": "Halbtransparente Skin-Pixel",
   "solidself.settings.glass.tooltip": "Halbtransparente Pixel in Skins behalten, etwa Glasvisiere oder weiche Kanten. Solide Pixel bleiben solide. Aus zeigt sie ganz sichtbar oder unsichtbar.",
   "solidself.settings.key": "Umschalttaste: %s",
