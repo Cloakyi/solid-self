@@ -3,6 +3,15 @@
 All notable changes to Solid Self are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] - 2026-12-06
+
+### Added
+- Banner and shield patterns are solid with shaders. Iris drew them like glass, after the passes that handle outlines and lighting, so they looked lighter than the cloth and could glow against a bright sky. Patterns with soft pixels, like the gradients, need blending and stay as they are. Patterns from resource packs are covered too
+- New switch "Banner patterns" in the settings
+
+### Not changed
+- Sign text. TrueType fonts from resource packs were invisible on signs with shaders, which is a bug in Iris itself and is fixed in Iris 1.12.3 for Minecraft 26.3
+
 ## [1.3.0] - 2026-12-06
 
 ### Added
@@ -56,6 +65,7 @@ First public release.
 - Requires Fabric API
 - Semi-transparent skin pixels are shown either fully visible or fully invisible
 
+[1.4.0]: https://github.com/Cloakyi/solid-self/releases/tag/v1.4.0
 [1.3.0]: https://github.com/Cloakyi/solid-self/releases/tag/v1.3.0
 [1.2.1]: https://github.com/Cloakyi/solid-self/releases/tag/v1.2.1
 [1.2.0]: https://github.com/Cloakyi/solid-self/releases/tag/v1.2.0
