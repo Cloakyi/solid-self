@@ -22,6 +22,10 @@ base {
 project.compat_parts.split(",").each { sourceSets.main.java.srcDir("versions/compat/${it.trim()}") }
 
 loom {
+	// Test a graphics backend: ./gradlew runClientGameTest -Pgraphics_backend=vulkan (or opengl), 26.2 and later
+	if (project.hasProperty("graphics_backend")) {
+		runs.configureEach { programArgs("--graphicsBackend", project.graphics_backend) }
+	}
 	mods {
 		"solidself" {
 			sourceSet sourceSets.main
@@ -30,6 +34,11 @@ loom {
 }
 
 repositories {
+	// Iris and Sodium for the optional shader test, see -Pwith_iris
+	exclusiveContent {
+		forRepository { maven { name = "Modrinth"; url = "https://api.modrinth.com/maven" } }
+		filter { includeGroup "maven.modrinth" }
+	}
 	// Mod Menu, only needed at compile time for the optional settings button
 	maven {
 		name = "Terraformers"
@@ -52,6 +61,12 @@ dependencies {
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 	compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+
+	// Only for testing with shaders: ./gradlew runClientGameTest -Pwith_iris (26.3 target)
+	if (project.hasProperty("with_iris")) {
+		runtimeOnly "maven.modrinth:sodium:${project.sodium_test_version}"
+		runtimeOnly "maven.modrinth:iris:${project.iris_test_version}"
+	}
 }
 
 processResources {
@@ -125,6 +140,21 @@ publishing {
 				username = System.getenv("GITHUB_ACTOR")
 				password = System.getenv("GITHUB_TOKEN")
 			}
+		}
+	}
+}
+
+// Shader test: ./gradlew runClientGameTest -Pwith_iris -Pshader_pack=<path to a shader pack zip>
+// The test run folder is wiped before each run, so the pack and the Iris settings are put back here.
+if (project.hasProperty("with_iris") && project.hasProperty("shader_pack")) {
+	tasks.named("runClientGameTest") {
+		def pack = file(project.shader_pack)
+		def runDir = file("build/run/clientGameTest")
+		doFirst {
+			copy { from pack; into new File(runDir, "shaderpacks") }
+			new File(runDir, "shaderpacks/${pack.name}.txt").text = "WORLD_OUTLINE=true\nWORLD_OUTLINE_I=2.20\nWORLD_OUTLINE_THICKNESS=3\n"
+			new File(runDir, "config").mkdirs()
+			new File(runDir, "config/iris.properties").text = "enableShaders=true\nshaderPack=${pack.name}\ndisableUpdateMessage=true\n"
 		}
 	}
 }
