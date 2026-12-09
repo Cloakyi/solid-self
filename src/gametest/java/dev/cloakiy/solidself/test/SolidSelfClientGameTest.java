@@ -26,6 +26,9 @@ public class SolidSelfClientGameTest implements FabricClientGameTest {
 
     private static final Identifier TEST_SKIN = Identifier.fromNamespaceAndPath("solidself-test", "skins/glass_hat");
     private static final int GLASS = 0x80_3060FF; // ARGB, alpha 128
+    private static final Identifier SECOND_SKIN = Identifier.fromNamespaceAndPath("solidself-test", "skins/glass_hat_2");
+    /** The test skin as it was loaded, for the live skin change test. */
+    private static NativeImage glassSkin;
 
     @Override
     public void runTest(ClientGameTestContext context) {
@@ -39,6 +42,8 @@ public class SolidSelfClientGameTest implements FabricClientGameTest {
             }
             // Hat layer: x 32-63, y 0-15. Make all of it semi-transparent blue.
             for (int y = 0; y < 16; y++) for (int x = 32; x < 64; x++) image.setPixel(x, y, GLASS);
+            glassSkin = new NativeImage(image.getWidth(), image.getHeight(), true);
+            glassSkin.copyFrom(image);
 
             // Same steps as a downloaded skin: masks first, then the skin itself.
             SkinMasks.onSkinLoaded(TEST_SKIN, image);
@@ -62,6 +67,9 @@ public class SolidSelfClientGameTest implements FabricClientGameTest {
                 client.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
             });
             context.waitTicks(20);
+
+            context.runOnClient(Benchmark::run);
+            testLiveSkinChange(context);
 
             SolidSelf.setEnabled(true);
             SolidSelf.setKeepGlassPixels(true);
@@ -90,6 +98,120 @@ public class SolidSelfClientGameTest implements FabricClientGameTest {
         skin = null;
 
         testSettingsScreen(context);
+    }
+
+    /**
+     * A skin that changes while playing, like skin mods do: first new pixels under the same name
+     * (glass gone, then back), then a different skin name. The remembered render types must follow.
+     */
+    private static void testLiveSkinChange(ClientGameTestContext context) {
+        context.runOnClient(client -> SkinMasks.onSkinLoaded(TEST_SKIN, withoutGlass(glassSkin)));
+        context.waitTick();
+        context.runOnClient(client -> {
+            if (SkinMasks.get(TEST_SKIN) != null) throw new AssertionError("Masks should be gone after the glass pixels were removed");
+            Benchmark.expectPlayer(client, net.minecraft.client.renderer.rendertype.RenderTypes.entityCutout(TEST_SKIN), "same skin without glass");
+        });
+
+        context.runOnClient(client -> SkinMasks.onSkinLoaded(TEST_SKIN, copy(glassSkin)));
+        context.waitTick();
+        context.runOnClient(client -> Benchmark.expectPlayer(client, SkinMasks.get(TEST_SKIN).solidType(), "same skin with glass again"));
+
+        context.runOnClient(client -> {
+            SkinMasks.onSkinLoaded(SECOND_SKIN, copy(glassSkin));
+            MaskTextures.register(client.getTextureManager(), SECOND_SKIN, copy(glassSkin));
+        });
+        context.waitTick();
+        skin = SECOND_SKIN;
+        context.runOnClient(client -> Benchmark.expectPlayer(client, SkinMasks.get(SECOND_SKIN).solidType(), "switched to another skin"));
+        skin = TEST_SKIN;
+        context.runOnClient(client -> Benchmark.expectPlayer(client, SkinMasks.get(TEST_SKIN).solidType(), "switched back"));
+
+        testSkinModPaths(context);
+    }
+
+    /**
+     * Like a skin mod that bypasses vanilla's skin download: it registers its own texture under the
+     * skin's name, or changes the pixels of the registered texture and uploads them. Only on 26.1
+     * to 26.3, where skins are DynamicTextures; 26.4 has no such class.
+     */
+    private static void testSkinModPaths(ClientGameTestContext context) {
+        Class<?> dynamic;
+        try {
+            dynamic = Class.forName("net.minecraft.client.renderer.texture.DynamicTexture");
+        } catch (ClassNotFoundException e) {
+            return;
+        }
+        // 1. A new texture under the same name, without glass pixels.
+        context.runOnClient(client -> {
+            Object texture = newDynamicTexture(dynamic, withoutGlass(glassSkin));
+            invoke(client.getTextureManager(), "register", TEST_SKIN, texture);
+        });
+        context.waitTick();
+        context.runOnClient(client -> Benchmark.expectPlayer(client,
+                net.minecraft.client.renderer.rendertype.RenderTypes.entityCutout(TEST_SKIN), "skin mod registered a skin without glass"));
+
+        // 2. The same texture object gets glass pixels in place and is uploaded again.
+        context.runOnClient(client -> {
+            Object texture = invoke(client.getTextureManager(), "getTexture", TEST_SKIN);
+            NativeImage pixels = (NativeImage) invoke(texture, "getPixels");
+            pixels.copyFrom(glassSkin);
+            invoke(texture, "upload");
+        });
+        context.waitTick();
+        context.runOnClient(client -> {
+            if (SkinMasks.get(TEST_SKIN) == null) throw new AssertionError("Masks should be built after the skin mod uploaded glass pixels");
+            Benchmark.expectPlayer(client, SkinMasks.get(TEST_SKIN).solidType(), "skin mod uploaded glass pixels in place");
+        });
+
+        // 3. A skin-sized texture that is not a colour image must not trip Solid Self up.
+        context.runOnClient(client -> {
+            NativeImage gray = new NativeImage(NativeImage.Format.LUMINANCE, 64, 64, true);
+            Object texture;
+            try {
+                texture = newDynamicTexture(dynamic, gray);
+            } catch (RuntimeException e) {
+                gray.close();
+                return; // 26.2 and later refuse such textures themselves, so no mod can register one
+            }
+            invoke(client.getTextureManager(), "register", Identifier.fromNamespaceAndPath("solidself-test", "gray"), texture);
+            invoke(texture, "upload");
+        });
+        context.waitTick();
+    }
+
+    private static Object newDynamicTexture(Class<?> dynamic, NativeImage image) {
+        try {
+            return dynamic.getConstructor(java.util.function.Supplier.class, NativeImage.class)
+                    .newInstance((java.util.function.Supplier<String>) () -> "solidself-test skin mod", image);
+        } catch (ReflectiveOperationException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    /** Calls the public method with that name and number of arguments. */
+    private static Object invoke(Object target, String name, Object... args) {
+        for (java.lang.reflect.Method m : target.getClass().getMethods()) {
+            if (!m.getName().equals(name) || m.getParameterCount() != args.length) continue;
+            if (args.length > 0 && !m.getParameterTypes()[0].isInstance(args[0])) continue;
+            try {
+                return m.invoke(target, args);
+            } catch (ReflectiveOperationException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        throw new AssertionError("No method " + name + " on " + target.getClass());
+    }
+
+    private static NativeImage copy(NativeImage image) {
+        NativeImage copy = new NativeImage(image.getWidth(), image.getHeight(), true);
+        copy.copyFrom(image);
+        return copy;
+    }
+
+    private static NativeImage withoutGlass(NativeImage image) {
+        NativeImage copy = copy(image);
+        for (int y = 0; y < 16; y++) for (int x = 32; x < 64; x++) copy.setPixel(x, y, GLASS | 0xFF_000000);
+        return copy;
     }
 
     /** A banner with patterns and a sign with text right in front of the camera, with Solid Self on and off. */

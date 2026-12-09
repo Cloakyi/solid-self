@@ -47,8 +47,8 @@ Invisibility, spectator mode, the first-person hand and entities that are meant 
 
 ## <img src="https://cdn.modrinth.com/data/cached_images/9d0bf07626db022a6789547fbc2b9f52b9dfb055.png" width="24" alt="Pixel chest icon"> Installation
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft 26.1 to 26.3 (26.4 follows once it is out)
-2. Download the Solid Self file for your Minecraft version. The version is in the file name, for example `solidself-1.4.0+26.3.jar`
+1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft 26.1 to 26.3 (26.4 follows soon)
+2. Download the Solid Self file for your Minecraft version. The version is in the file name, for example `solidself-1.4.1+26.3.jar`
 3. Put [Fabric API](https://modrinth.com/mod/fabric-api) and Solid Self into your `mods` folder
 4. Start the game
 
@@ -77,6 +77,8 @@ The solid pass fills the depth buffer first, so glass pixels behind the body are
 | [`PlayerSkinRenderInfoMixin.java`](src/main/java/dev/cloakiy/solidself/mixin/PlayerSkinRenderInfoMixin.java) | Fix for player heads |
 | [`BannerPatternMixin.java`](src/main/java/dev/cloakiy/solidself/mixin/BannerPatternMixin.java) | Fix for banner and shield patterns |
 | [`SkinTextureDownloaderMixin.java`](src/main/java/dev/cloakiy/solidself/mixin/SkinTextureDownloaderMixin.java) | Reads each downloaded skin once |
+| [`SolidTypes.java`](src/main/java/dev/cloakiy/solidself/SolidTypes.java) | Remembers the solid render type for each skin, so it isn't worked out every frame |
+| [`skins-dynamic/`](versions/compat/skins-dynamic) | 26.1 to 26.3: reads skins that other mods register or change themselves |
 | [`SkinMasks.java`](src/main/java/dev/cloakiy/solidself/SkinMasks.java) | Splits skins into solid and glass masks |
 | [`SolidSelf.java`](src/main/java/dev/cloakiy/solidself/SolidSelf.java) | Toggle key and saved settings |
 | [`SolidSelfScreen.java`](src/main/java/dev/cloakiy/solidself/SolidSelfScreen.java) | Settings screen (opened from Mod Menu) |

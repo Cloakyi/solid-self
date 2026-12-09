@@ -33,6 +33,8 @@ public final class SkinMasks {
     private static final Map<Identifier, Masks> MASKS = new ConcurrentHashMap<>();
     /** Solid pass render type to glass pass render type, read by the renderer once per entity and frame. */
     private static final Map<RenderType, RenderType> GLASS_BY_SOLID = new ConcurrentHashMap<>();
+    /** Checksum of the pixels last read per skin, so the same image is never read twice. */
+    private static final Map<Identifier, Long> CHECKSUMS = new ConcurrentHashMap<>();
 
     public record Masks(Identifier solid, Identifier glass, RenderType solidType, RenderType glassType) {
         void release(TextureManager textures) {
@@ -54,8 +56,16 @@ public final class SkinMasks {
         return GLASS_BY_SOLID.isEmpty() ? null : GLASS_BY_SOLID.get(solidType);
     }
 
-    /** Called with the final skin image before vanilla registers it. Runs off the main thread. */
+    /**
+     * Called with the final skin image: from vanilla's skin download (off the main thread), and on
+     * 26.1 to 26.3 also when a mod registers or changes a skin texture itself (main thread).
+     * An image with the same pixels as last time is skipped.
+     */
     public static void onSkinLoaded(Identifier skin, NativeImage image) {
+        long checksum = checksum(image);
+        Long previous = CHECKSUMS.get(skin);
+        if (previous != null && previous == checksum) return;
+
         NativeImage solid = null;
         NativeImage glass = null;
         int width = image.getWidth();
@@ -75,12 +85,28 @@ public final class SkinMasks {
             }
         }
 
+        // Remembered only after a full read, so an image that failed to read is tried again next time.
+        if (CHECKSUMS.size() >= 4096) CHECKSUMS.clear();
+        CHECKSUMS.put(skin, checksum);
+
         // Nothing to build and nothing old to replace: skip the main thread task. This is the common case.
         if (solid == null && !MASKS.containsKey(skin)) return;
 
         NativeImage solidImage = solid;
         NativeImage glassImage = glass;
         Minecraft.getInstance().execute(() -> register(skin, solidImage, glassImage));
+    }
+
+    /** A 64-bit fingerprint of size and pixels. */
+    private static long checksum(NativeImage image) {
+        long hash = 0x9E3779B97F4A7C15L ^ ((long) image.getWidth() << 32 | image.getHeight());
+        for (int y = 0; y < image.getHeight(); y++) {
+            for (int x = 0; x < image.getWidth(); x++) {
+                hash = (hash ^ image.getPixel(x, y)) * 0x100000001B3L;
+                hash ^= hash >>> 29;
+            }
+        }
+        return hash;
     }
 
     private static NativeImage copyOpaque(NativeImage image) {
@@ -98,6 +124,8 @@ public final class SkinMasks {
         TextureManager textures = Minecraft.getInstance().getTextureManager();
         Masks old = MASKS.remove(skin);
         if (old != null) old.release(textures);
+        // The skin now has masks, other masks or none: work its render type out again.
+        SolidTypes.clear();
         if (solid == null || glass == null) return;
 
         String base = skin.getNamespace() + "/" + skin.getPath();

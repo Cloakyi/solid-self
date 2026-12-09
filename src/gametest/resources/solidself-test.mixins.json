@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "dev.cloakiy.solidself.test.mixin",
   "compatibilityLevel": "JAVA_25",
-  "client": ["AvatarRendererMixin"],
+  "client": ["AvatarRendererMixin", "LivingEntityRendererInvoker"],
   "injectors": { "defaultRequire": 1 }
 }

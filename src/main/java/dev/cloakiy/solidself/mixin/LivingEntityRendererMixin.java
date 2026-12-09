@@ -3,7 +3,9 @@
 
 package dev.cloakiy.solidself.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.cloakiy.solidself.SkinMasks;
+import dev.cloakiy.solidself.SolidTypes;
 import dev.cloakiy.solidself.SolidSelf;
 import dev.cloakiy.solidself.SolidSelf.Setting;
 import net.minecraft.client.model.Model;
@@ -12,12 +14,9 @@ import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Vanilla renders players, mannequins and the piglin family with the translucent entity
@@ -30,26 +29,24 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * slimes, breezes, invisible mobs) keep vanilla rendering.
  *
  * <p>Skins with semi-transparent pixels are drawn in two passes, see {@link SkinMasks} and
- * {@link GlassPassMixin}.
+ * {@link GlassPassMixin}. Which solid type replaces which translucent one is remembered, see
+ * {@link SolidTypes}.
  */
 @Mixin(LivingEntityRenderer.class)
 public abstract class LivingEntityRendererMixin {
-    @Inject(method = "getRenderType", at = @At("RETURN"), cancellable = true)
-    private void solidself$useCutout(LivingEntityRenderState state, boolean bodyVisible, boolean translucent,
-                                     boolean glowing, CallbackInfoReturnable<RenderType> cir) {
-        if (!SolidSelf.isEnabled() || !bodyVisible || translucent) return;
+    // ModifyReturnValue instead of a cancellable Inject: no callback object per entity and frame.
+    @ModifyReturnValue(method = "getRenderType", at = @At("RETURN"))
+    private RenderType solidself$useCutout(RenderType vanilla, LivingEntityRenderState state, boolean bodyVisible,
+                                           boolean translucent, boolean glowing) {
+        if (vanilla == null || !bodyVisible || translucent || !SolidSelf.isEnabled()) return vanilla;
 
         Model<?> model = ((LivingEntityRenderer<?, ?, ?>) (Object) this).getModel();
         boolean player = model instanceof PlayerModel;
         if (player ? !SolidSelf.isActive(Setting.PLAYERS)
-                : !(model instanceof AbstractPiglinModel) || !SolidSelf.isActive(Setting.PIGLINS)) return;
+                : !(model instanceof AbstractPiglinModel) || !SolidSelf.isActive(Setting.PIGLINS)) return vanilla;
 
-        Identifier texture = solidself$texture(state);
-        if (cir.getReturnValue() != RenderTypes.entityTranslucent(texture)) return;
-
-        // entityCutout draws both sides of each face, like entityTranslucent does.
-        SkinMasks.Masks masks = player && SolidSelf.keepGlassPixels() ? SkinMasks.get(texture) : null;
-        cir.setReturnValue(masks != null ? masks.solidType() : RenderTypes.entityCutout(texture));
+        RenderType solid = SolidTypes.cached(vanilla, player);
+        return solid != null ? solid : SolidTypes.compute(vanilla, solidself$texture(state), player);
     }
 
     @SuppressWarnings("unchecked")

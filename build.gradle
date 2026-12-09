@@ -72,9 +72,15 @@ dependencies {
 processResources {
 	def props = [version: project.version, minecraft_range: project.minecraft_range]
 	inputs.properties props
+	// Extra mixins of the target, e.g. the skin texture hooks of versions/compat/skins-dynamic.
+	def mixinProps = [skin_mixins: project.findProperty("skin_mixins") ?: ""]
+	inputs.properties mixinProps
 
 	filesMatching("fabric.mod.json") {
 		expand props
+	}
+	filesMatching("solidself.mixins.json") {
+		expand mixinProps
 	}
 }
 

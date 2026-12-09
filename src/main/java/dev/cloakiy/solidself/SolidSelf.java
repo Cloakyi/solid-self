@@ -57,6 +57,7 @@ public class SolidSelf implements ClientModInitializer {
 
         public void set(boolean value) {
             this.value = value;
+            SolidTypes.clear();
             save();
         }
     }

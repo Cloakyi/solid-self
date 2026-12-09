@@ -3,9 +3,13 @@
 All notable changes to Solid Self are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.4.1] - 2026-12-09
+
+### Fixed
+- Skins that change while playing, through mods that load skins their own way instead of through Minecraft's skin download, are now read again, so semi-transparent pixels are kept or dropped correctly. Minecraft 26.1 to 26.3
 
 ### Changed
+- Faster: Solid Self's own work per player and piglin in each frame is down by about 90 % (measured in game: 25 to 41 nanoseconds before, now about 2 to 5). The solid render type is now worked out once per skin and remembered instead of every frame, and the hooks no longer create an object on every call. Player heads remember their render type too. What you see is unchanged
 - License: Solid Self now uses the Cloaki License 1.0, one license for all of Cloaki's projects (also on [cloaki.de/lizenz](https://cloaki.de/lizenz/)). Released versions keep their license: up to 1.2.1 MIT, 1.3.0 to 1.4.0 Solid Self License 1.0 (kept in `LICENSES/`). [FORKING.md](FORKING.md) explains the new rules.
 
 ## [1.4.0] - 2026-12-06
